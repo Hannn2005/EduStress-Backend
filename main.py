@@ -85,6 +85,13 @@ class HasilPrediksi(BaseModel):
     tingkat_stres: Literal["Rendah", "Sedang", "Tinggi"]
     probabilitas: dict[str, float]
 
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "model_loaded": "model" in ml,
+        "cors_origins": CORS_ORIGINS,
+    }
 
 @app.post("/predict", response_model=HasilPrediksi)
 def predict(data: InputMahasiswa):
